@@ -1,5 +1,5 @@
 Written By: Martin Nikoltchev
-
+=SERVER=
 == Usage ==
 
 The web server simply be be run by installing the [http://www.playframework.com/ Play] framework and after navigating into the project directory running :
