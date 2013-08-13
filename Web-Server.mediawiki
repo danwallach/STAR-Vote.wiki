@@ -35,5 +35,17 @@ The cast ballot entity has three fields
 * encryptedBallot: An encrypted form of the ballot is sent in case the ballot must later be decrypted in order to be downloaded for verification if a recount is requested or the integrity of the system is challenged.
 * precinct: The voter's precinct is sent so that the web server knows which ballot zip file to use to render the voter's ballot.
 
+=== View ===
+Play framework uses .scala.html files to create its web pages which are html files that use embedded scala (done by prefixing a command with the '@' symbol)
+
+==== Main.scala.html ====
+The main html file is called in scala at the top of all other pages, allowing all pages to have several elements in common. This file handles the navigation bar and the html divs which encapsulate the style elements for various parts of each page.
+
+=== Controller ===
+The AuditServer class acts as the controller for this MVC, it handles almost all HTTP requests by returning rendered pages. 
+
+== Admin Page ==
+Admin pages exist on the site to allow administrators to clear the server's database without requiring access to the server directly. These administrators can login at domain/login and once they are authenticated a session cookie allowing their continued access to the restricted areas of the site.
+
 == Versioning ==
 We have found that new versions of play are often incompatible with older versions due to a few configuration files, this can easily be fixed if one is using our code with a future version of play through [http://www.playframework.com/documentation/2.1.x/Migration this] tutorial (or a more recent version of the tutorial which may be released on the Play website at a future date for the latest version of the framework.
