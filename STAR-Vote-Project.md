@@ -17,3 +17,6 @@ The Web Server hosts a web site that shows users all challenged ballots, allowin
 
 ### The Prep Tool
 The VoteBox Preparation Tool is designed to be used in conjunction with the VoteBox Runtime. Its primary purpose is to allow the user to build a ballot from scratch (or a premade one) and then export it to disk so it can be fed into the VoteBox Runtime. The Preparation Tool is designed to be a full-featured editor, meaning the user can save a ballot, and then reopen and make changes later. With this tool, the user can add, remove, and reorder races, enter candidates and other information in multiple languages, and preview the current race or even the entire ballot.
+
+### Auditorium
+Auditorium is the application-level network protocol that STAR-Vote machines use to communicate. It runs on every machine, managing a list of machines on the network so that if any machine stops working correctly the remaining STAR-Vote machines may continue to run properly.
