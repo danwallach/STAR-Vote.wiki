@@ -1,4 +1,5 @@
-Usage
+Written by: Kyle Derr, Martin Nikoltchev
+#Usage
 
 Compiling and running the supervisor is easily accomplished by building an artifact. In The InteliJ IDEA IDE go to Build -> Build Artifacts... -> Votebox
 
