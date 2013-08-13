@@ -1,4 +1,4 @@
-## The secure, transparent, auditable, reliable electronic voting system ## 
+# The secure, transparent, auditable, reliable electronic voting system # 
 
 ## Security ##
 End-to-end ElGamal, homomorphic tallying, redundant verifiable logs ensure that election software is 100% secure, from the opening of the polls to the last vote counted.
