@@ -2,15 +2,11 @@ Written by: Correy Shaw, Martin Nikoltchev
 
 ###Usage
 
-Compiling and running the supervisor is easily accomplished using the provided ant script. In the directory hfvotebox, type
+Compiling and running the supervisor is easily accomplished by building an artifact. In The InteliJ IDEA IDE go to Build -> Build Artifacts... -> Supervisor
 
- $ ant build
-to compile, and type
+The jar will then be compiled and automatically pull in the /path/to/starvote/STAR-Vote/out/Supervisor as Supervisor.jar
 
- $ ant supervisor -Did <serial>
-to run the supervisor with serial number <serial>. There is also a 'clean' target that will clean the build directory.
-
-With the jar built by ant, you can simply
+With the jar built, you can simply cd to the jar directory and :
 
  $ java -jar supervisor.jar <serial>
 
