@@ -13,3 +13,7 @@ The server was written using the play framework which allowed us to use a combin
 
 #Versioning
 We have found that new versions of play are often incompatible with older versions due to a few configuration files, this can easily be fixed if one is using our code with a future version of play through [this](http://www.playframework.com/documentation/2.1.x/Migration) tutorial (or a more recent version of the tutorial which may be released on the Play website at a future date for the latest version of the framework.
+
+#Model View Controller
+
+##Model
