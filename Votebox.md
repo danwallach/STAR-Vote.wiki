@@ -92,39 +92,57 @@ If a certain trait is required of a ballot, card, or a card element, then the de
     </card>
 </ballot>'
 
-##Ballot class
+##Cards
 
-The Ballot class represents the runtime version of the ballot. This means that a Ballot contains both Properties (see here) and Cards. The Cards will be stored in memory as a List<Card>.
+The entire ballot is rendered before runtime. The ballot is divided into Cards.  Cards are divided into CardElements. Each CardElement is visually represented by a single, pre-rendered image which is included in the ballot's media bundle. Conceptually, a ballot can be divided into informational pieces and races (with each race having multiple candidates); here we represent races with Cards, candidates with CardElements.
 
-###State
-The Ballot contains both a Properties reference and a List<Card>.
-###Construction
-Construction is handled exclusively by the BallotParser. The constructor can only be accessed from the scope of the user interface assembly. The BallotParser is the only user interface component which constructs new Ballots that can be used by other parts of the user interface system. Ballots are not accessible (at all) from outside the user interface system.
-###Methods
-Ballot defines the following methods:
-public CastBallot makeCastBallot()
-Generates a CastBallot that represents this ballot. The CastBallot cannot be modified.
+It then follows that Cards either communicate electoral races or informational pieces intended to be read by the voter. We mandate that informative Cards will not carry any races on them, and race Cards will at most contain one race. (The view may, of course, decide to display more than once Card and hence more than one race at a time.) Each Card and CardElement will have its own unique (across the whole ballot and, by extension, the whole election) ID.
 
-##Properties
+##SelectableCardElement class
 
-After a ballot's properties are parsed from the ballot configuration file, they are stored in the ballot's state. They are stored in an instance of the Properties class.
-The Properties class allows for the ballot to have unique traits and be customizable by storing parsed properties of the ballot.
+SelectableCardElement is a class that extends CardElement, and conceptually represents an item in a race which can be both selected (voted for) and focused on. It follows, then, that a SelectableCardElement can exist in four abstract states: default, selected, focused, and focused-selected. The default state is the state that should appear the first time SelectableCardElement is displayed. A selected SelectableCardElement is one which has been chosen by the voter as preferred. A focused SelectableCardElement is an element that the voter has navigated to specifically in order to perform some action (like selecting). A focused-selected SelectableCardElement is one that has been selected and focused at the same time. Support for focusing is not needed on touch-screen systems. There will be an image in the media bundle which can display the SelectableCardElement in each of these four states.
 
-###State
-Properties has a Dictionary<string,string> as state. In addition, all the keys used in the dictionary will be declared as final constants. This is done to reduce the number of typos and make for easier auditing/verification.
-###Construction
-Properties will have only one, default, initializing constructor.
-###Methods
-Properties defines the following methods:
-internal void add(string key, string value)
-This method allows for the addition of a new key and value to the dictionary.
-###public string getString(string key)
-Get the string value mapped to a given key. If this value has been declared to not exist as type string, this method will throw an exception.
-###public int getInt(string key)
-Get the int value mapped to a given key. If this value has been declared to not exist as type int, this method will throw an exception.
-###public int getDouble(string key)
-Get the double value mapped to a given key. If this value has been declared to not exist as type double, this method will throw an exception.
-###public int getBoolean(string key)
-Get the boolean value mapped to a given key. If this value has been declared to not exist as type boolean, this method will throw an exception.
-###public List getList()
-This method returns a List of all the property mappings in the Dictionary.
+##The media bundle
+
+For the purpose of this documentation, a media bundle is a set of images and audio files, each of which can communicate to the voter both a CardElement's information and (possible) state.
+
+Image files on disk should be in PNG format and should be named by the UID which they claim to represent. An image who is rendered to represent the CardElement with UID 60001 would be named 60001.png. Images also must be pre-rendered to reflect different states which SelectableCardElements can be in. An image who is rendered to represent the CardElement with UID 60001 in the focused state would be named 60001_focused.png on disk.
+
+##BallotParser class
+
+BallotParser class is to act as a factory for blank ballots. We consider a blank ballot to be a ballot that has all SelectableCardElement}(s) in \textbf{default state. To create blank ballots, the parser will read ballot configuration information from disk, and use it as a guide for how the ballot structure should be created.
+
+##Cast Ballots
+
+A cast ballot is a ballot that has been edited by the voter and is considered to be the voter's final preference. Here, we define that our cast ballot structure has the property of being immutable: once it is created it cannot be changed. A CastBallot can only be created by the makeCastBallot() method in Ballot. The ensures that there only is one source for valid CastBallots--no other part of the system can create CastBallots. A CastBallot will carry some basic information that will allow for it to be counted. This includes a list of races and a list of selection(s) in each of those races.
+
+#User Interface
+
+In defining our user interface, we necessarily abstract the view's event-response behavior (event handlers) from the behavior which actually displays images on the screen. We do this so our user interface module has a certain degree of portability. If, later, we decide to change the API that is used to actually display images on the screen, we would only need to change our display implementation. The event-response behaviors are defined such that they communicate with a view interface. It follows from this, then, that here we should define this interface, our first class that implements it, and our event-response behavior.
+
+##IDrawable interface
+
+Any item that is to be drawn on to the display must implement the this interface.
+
+##IView interface
+
+A view must conform to this interface. The view's job is to display ballot information on the screen and also, to capture user input. Therefore, a view must define how to display an IDrawable (both the smallest independently renderable ballot object and the object who accepts all user interface events) on the screen. In order for the ViewManager (see here) to make layout decisions (configure the display however it likes), it needs to have access to three methods in every implemented view.
+
+##MDXView class
+
+Our view will use the Managed Direct3D library to project IDrawable objects onto the screen. Each IDrawable will be represented as a Direct3D two-dimensional sprite which is textured by the image accessed by IDrawable.getImage(...).
+
+In this first iteration of development, we are using the Managed DirectX 9.0 API (version 1.0.2902.0) to render images onto a .NET Windows Form. At present time, we do not have access to the XBox 360 SDK. We can only tentatively speculate that the beta version of Managed DirectX 9.0 version 2.0.0.0 is somewhat like the Managed DirectX API for XBox 360. In addition, we are completely without knowledge of the input device API on an XBox 360. These two facts, coupled with the fact that documentation for version 2.0.0.0 of the Managed DirectX API is harshly lacking in substance, has led us to choose version 1.0.2902.0 for our preliminary build. If this software eventually does explicitly target the XBox 360, both aforementioned components of the MDXView class (both the reliance on Windows Forms as an API for user input and the reliance on version 1.0.2902.0 of the Managed DirectX API) will need to be modified. We assume, however, that this modification will be fairly painless, given the fact that our familiarity with the DirectX API, in general, is evidenced by our use of version 1.0.2902.0.
+
+##ViewManager class
+
+The ViewManager's job is twofold. First, it's job is to command the view to display ballot information in the form of individual CardElements. Second, it defines how the view should respond to events.
+
+##Driver
+
+The driver is the only part of the user interface module that is voter independent. It will initialize the (other) necessary components in the user interface every time a new voter gains access to a machine. The driver is implemented in the Driver class (see here) and will follow the steps identified here.
+
+* Loading the ballot: The Driver will instantiate a new BallotParser so that it may get a Ballot object with which it can communicate ballot information to the voter and record his preference. It will keep a reference to this Ballot for the duration of the voter's session.
+* Launch a ViewManager: The Driver will construct a new ViewManager and hand it the Ballot object which it created in the previous step. (This ViewManager, of course, is responsible for constructing the view.)
+* Handle the voter's intent to cast a ballot: When the voter decides that he is done modifying his ballot, he will communicate his intent to cast to an IView, who will notify the ViewManager, who will notify the Driver. The Driver will then ask the voter's Ballot to construct a CastBallot representation of itself. The Driver will then pass this immutable ballot structure to the capture interface, which manages the storage and recording of the ballot.
+* Reset: After the ballot has been cast, the Driver will dispose of all (other) user interface structures by releasing its reference to the Ballot, the BallotParser, and the ViewManager. The machine then waits to be initialized by an administrator before it will enter another vote session.
