@@ -8,7 +8,7 @@ The jar will then be compiled and automatically pull in the /path/to/starvote/ST
 
 With the jar built, you can simply cd to the jar directory and :
 
- $ java -jar supervisor.jar [serial]
+ $ java -jar supervisor.jar /<serial number/>
 
 ###Introduction
 
