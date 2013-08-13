@@ -15,7 +15,7 @@ The Tap sits on the Auditorium network awaiting a polls closed message. Once the
 ### Web Server
 The Web Server hosts a web site that shows users all challenged ballots, allowing them to insure that their ballots where cast correctly using the ballot ID on their receipt. The site also has a list of committed ballots where the voter may see that his committed ballot was counted through its ballot ID.
 
-### Prep Tool
+### Preptool
 The The VoteBox Preparation Tool is designed to be used in conjunction with the VoteBox Runtime. Its primary purpose is to allow the user to build a ballot from scratch (or a premade one) and then export it to disk so it can be fed into the VoteBox Runtime. The Preparation Tool is designed to be a full-featured editor, meaning the user can save a ballot, and then reopen and make changes later. With this tool, the user can add, remove, and reorder races, enter candidates and other information in multiple languages, and preview the current race or even the entire ballot.
 
 ### Auditorium
