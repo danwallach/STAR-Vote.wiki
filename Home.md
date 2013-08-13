@@ -1,4 +1,4 @@
-# STAR-Vote
+# STAR-Vote #
 ### **_The secure, transparent, auditable, reliable electronic voting system_** ###
 
 ### Security ###
