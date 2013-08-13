@@ -1,5 +1,4 @@
-See also: ["AuditoriumMessages/Discussion"]
-
+Auditorium messages are S-expressions which wrap data along with information about the sender and data type that are sent on the network.
 === Typographic conventions ===
   * ''<>'' identifies a data structure defined here.
   * ''[]'' names a specific type of string.
