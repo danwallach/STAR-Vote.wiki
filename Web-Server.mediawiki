@@ -5,6 +5,11 @@ The web server simply be be run by installing the [http://www.playframework.com/
 
 $ play start
 
+To bring down the web server once it is live, cd to the web server directory and: 
+
+$ fuser -k 9000/tcp
+$ rm RUNNING_PID
+
 = Introduction = 
 The Web Server hosts a web site that shows users all challenged ballots, allowing them to insure that their ballots where cast correctly using the ballot ID on their receipt. The site also has a list of committed ballots where the voter may see that his committed ballot was counted through its ballot ID.
 
