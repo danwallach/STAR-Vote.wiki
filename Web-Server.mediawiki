@@ -8,6 +8,7 @@ $ play start
 To bring down the web server once it is live, cd to the web server directory and: 
 
 $ fuser -k 9000/tcp
+
 $ rm RUNNING_PID
 
 = Introduction = 
