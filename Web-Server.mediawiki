@@ -1,15 +1,28 @@
 Written By: Martin Nikoltchev
 = Usage =
 
-The web server simply be be run by installing the [http://www.playframework.com/ Play] framework and after navigating into the project directory running :
+The web server program is a web application that runs on [http://www.playframework.com/ Play! Framework].Play! Framework provides the underlying infrastructure for our application.
 
-$ play start
+To run the web server in a development environment:
+
+1. Install Play! Framework from the website linked above.
+2. Navigate to the root directory of the project.
+3. Type the following command into your terminal:
+ 
+    $ play ~run
+
+The above process will run your application on localhost (usually 127.0.0.1). Opening a browser and navigating to http://localhost:9000 will connect with the running application. More tutorials available on the Play! Framework website.
+
+To launch the application on the internet, the project folder must be moved to a Web Server. Follow 1 and 2 above. For the third step, type:  
+
+    $ play start
+
+This will launch the application on the server, however it will still be listening on the server's localhost. Apache can be used as a proxy between a particular domain name (e.g starvote.cs.rice.edu) and the play! application. See [http://www.playframework.com/documentation/2.0/HTTPServer this page].
 
 To bring down the web server once it is live, cd to the web server directory and: 
 
-$ fuser -k 9000/tcp
-
-$ rm RUNNING_PID
+    $ fuser -k 9000/tcp
+    $ rm RUNNING_PID
 
 = Introduction = 
 The Web Server hosts a web site that shows users all challenged ballots, allowing them to insure that their ballots where cast correctly using the ballot ID on their receipt. The site also has a list of committed ballots where the voter may see that his committed ballot was counted through its ballot ID.
