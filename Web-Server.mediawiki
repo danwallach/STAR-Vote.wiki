@@ -1,13 +1,9 @@
 Written By: Martin Nikoltchev
 = Usage =
 
-The web server program is a web application that runs on [http://www.playframework.com/ Play! Framework].Play! Framework provides the underlying infrastructure for our application.
+The web server program is a web application that runs on [http://www.playframework.com/ Play! Framework]. Play! Framework provides the underlying infrastructure for our application.
 
-To run the web server in a development environment:
-
-1. Install Play! Framework from the website linked above.
-2. Navigate to the root directory of the project.
-3. Type the following command into your terminal:
+To run the web server in a development environment, install Play! Framework from the website linked above, navigate to the root directory of the project, and type the following command into your terminal:
  
     $ play ~run
 
