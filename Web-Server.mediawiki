@@ -47,7 +47,7 @@ Play framework uses .scala.html files to create its web pages which are html fil
 The main html file is called in scala at the top of all other pages, allowing all pages to have several elements in common. This file handles the navigation bar and the html divs which encapsulate the style elements for various parts of each page.
 
 == Controller ==
-The AuditServer class acts as the controller for this MVC, it handles almost all HTTP requests by returning rendered pages. 
+The AuditServer class acts as the controller for this MVC, it handles almost all HTTP requests by returning rendered pages. HTTP requests are routed to specified methods within the AuditServer class.
 
 = Admin Page =
 Admin pages exist on the site to allow administrators to clear the server's database without requiring access to the server directly. These administrators can login at domain/login and once they are authenticated a session cookie allowing their continued access to the restricted areas of the site.
