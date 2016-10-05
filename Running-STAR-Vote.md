@@ -24,7 +24,7 @@ These instructions assume you are using IntelliJ.
 
     since STAR-Vote doesn't work on IPv6 networks.
 
-5. The program arguments box should be set to an integer that is unique among the instances of STAR-Vote that you will run on your network. (If you are only running one STAR-Vote module, `0` will work.)
+5. The program arguments box should be set to an integer that is unique among the instances of STAR-Vote that you will run on your network. Additionally, keep in mind that you can only run one module at a time on a computer, so if you want to test interactions between modules, you'll need multiple computers. Also additionally, Rice's Wi-Fi networks don't work with the Auditorium. We haven't tested it on Rice ethernet. (If you are only running one STAR-Vote module, `0` will work.)
 
 6. You will be able to run the modules by selecting the run configuration from the dropdown dialogue box, selecting the module you want, and hitting the green arrow.
 
