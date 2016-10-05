@@ -6,6 +6,8 @@
 ### How To Do It
 These instructions assume you are using IntelliJ.
 
+0. Make sure IntelliJ has imported the project correctly. There shouldn't be any red squiggles when you open up any of the project files. If IntelliJ isn't able to resolve some of the references, you should add all the .jar files from the `lib` directory to your project. IntelliJ has a nice tutorial to do this [here.](https://www.jetbrains.com/help/idea/2016.2/configuring-module-dependencies-and-libraries.html)
+
 1. Locate the "Select Run/Debug Configuration" at the right side of the top bar.
 
     ![](http://i.imgur.com/MATjsaA.png)
